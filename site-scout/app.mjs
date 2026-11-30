@@ -3,7 +3,7 @@ import {setupBusinessBrowser} from './business-browser.mjs';
 import {buildBusinessCatalog, foodAndDrinkIdeas} from './business-catalog.mjs';
 import {loadSnapshot} from './data.mjs';
 import {setupDemandLog} from './demand.mjs';
-import {startCityIntro} from './intro.mjs';
+import {startCityIntro} from './intro.mjs?v=11';
 import {breakEven, clamp, distanceMiles, marketPlaces, scoreSite} from './model.mjs';
 import {createMap} from './map.mjs';
 import {measureLeases, rankLeases} from './rank.mjs';
@@ -814,6 +814,11 @@ async function start() {
   if (section && !section.closest('[hidden]')) section.scrollIntoView();
 }
 
+const replayIntro = find('replay-intro');
+if (replayIntro) {
+  replayIntro.addEventListener('click', () => startCityIntro({replay: true}));
+  replayIntro.hidden = false;
+}
 startCityIntro();
 start().catch(error => {
   console.error(error);

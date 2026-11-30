@@ -20,7 +20,8 @@ button, select, input { font: inherit; }
 button, summary, select { cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #a65914; outline-offset: 3px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 70px; padding: 0 4vw; border-bottom: 1px solid var(--line); background: #fcfefc; }
-.wordmark { font-weight: 760; font-size: 1.25rem; letter-spacing: -.045em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.wordmark { display: inline-flex; align-items: center; gap: .48rem; font-weight: 760; font-size: 1.25rem; letter-spacing: -.045em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.wordmark img { display: block; flex: none; width: 2.25rem; height: 2.25rem; object-fit: contain; }
 .toplinks { display: flex; gap: 1.5rem; align-items: center; font-size: .9rem; }
 .location { color: var(--muted); }
 main { max-width: 1500px; padding: 0 4vw 3rem; margin-inline: auto; }
@@ -33,6 +34,8 @@ h1 { font-size: clamp(2.15rem, 4.15vw, 4rem); font-weight: 720; letter-spacing: 
 .hero-copy h1 { max-width: 15ch; }
 .hero-copy h1 span { color: #f7d893; }
 .storefront-hero p { max-width: 41ch; color: #d6e9df; }
+.intro-replay { padding: 0; min-height: 44px; margin-top: .25rem; border: 0; background: transparent; color: #d6e9df; font-size: .875rem; text-decoration: underline; text-underline-offset: .22em; }
+.intro-replay:hover, .intro-replay:focus-visible { color: #ffe5a7; }
 .hero-art {
   display: block; width: 100%; height: clamp(165px, 19vw, 245px); object-fit: cover; mix-blend-mode: lighten;
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 96%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 92%, transparent);

@@ -8,9 +8,9 @@ const report = document.getElementById('release-report');
 
 function drawRanks(leases) {
   const table = document.createElement('table');
-  table.createCaption().textContent = `Example settings · Coffee shop · ${study.defaultRadius} mi radius · ${study.defaultBudget.toLocaleString('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0})}/mo base rent`;
+  table.createCaption().textContent = `Coffee shop · ${study.defaultRadius} mi radius · ${study.defaultBudget.toLocaleString('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0})}/mo base rent limit`;
   const labels = table.createTHead().insertRow();
-  for (const text of ['Storefront', 'Map fit and rent', 'With Google search interest', 'With travel access too']) {
+  for (const text of ['Storefront', 'Map and rent', 'With city search', 'With travel too']) {
     const label = document.createElement('th');
     label.scope = 'col';
     label.textContent = text;
@@ -35,7 +35,7 @@ function drawRanks(leases) {
 async function checkRelease() {
   const {places, market, trends, access, unavailable} = await loadSnapshot();
   if (unavailable.length) {
-    report.textContent = `The full data check is incomplete. ${unavailable.length} files are unavailable. The map and rent comparison can still use the remaining data.`;
+    report.textContent = `This example needs the full snapshot. ${unavailable.length} data files could not load.`;
     return;
   }
   const result = rankLeases({catalog: market, places: marketPlaces(places.records, study.defaultCategory),
@@ -43,8 +43,11 @@ async function checkRelease() {
   const without = result.ranked.find(lease => lease.before === 1);
   const withSearch = result.ranked.find(lease => lease.after === 1);
   if (!without || !withSearch || !result.useSearch || !result.useAccess) throw new Error('Default comparison is incomplete.');
-  report.textContent = without.id === withSearch.id ? `${without.name} leads on map fit and rent and stays first when Google search interest is included.` :
-    `${without.name} starts first. Including Google search interest by city moves ${withSearch.name} into first place.`;
+  const withTravel = result.ranked[0];
+  const summary = [`${without.name} leads on map fit and rent.`];
+  if (withSearch.id !== without.id) summary.push(`City search puts ${withSearch.name} first.`);
+  if (withTravel.id !== withSearch.id) summary.push(`Travel access puts ${withTravel.name} first.`);
+  report.textContent = summary.join(' ');
   drawRanks(result.ranked);
 }
 

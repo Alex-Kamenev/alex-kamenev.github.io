@@ -2,7 +2,8 @@ const flyoverDuration = 3000;
 const guideStart = 1450;
 const guideDuration = 4250;
 const revealDuration = 860;
-const introKey = 'site-scout-city-intro-v10';
+const narrationLimit = 9500;
+const introKey = 'site-scout-city-intro-v11';
 const palette = [
   ['#8a9c88', '#546e62', '#53665e'],
   ['#adb29a', '#6f8070', '#526b62'],
@@ -201,7 +202,7 @@ function draw(context, width, height, progress) {
   drawPin(context, project, progress, width);
 }
 
-function createGuide() {
+function createGuide(showMascot) {
   const panel = document.createElement('section');
   panel.className = 'city-intro-guide';
   panel.setAttribute('aria-label', 'What Site Scout does');
@@ -211,12 +212,16 @@ function createGuide() {
   const art = document.createElement('div');
   art.className = 'city-intro-guide-art';
   const avatar = document.createElement('img');
-  avatar.src = new URL('./assets/scout-guide.webp', import.meta.url).href;
   avatar.alt = '';
   avatar.width = 460;
   avatar.height = 380;
-  avatar.addEventListener('error', () => stage.classList.add('city-intro-guide-text-only'));
-  art.append(avatar);
+  if (showMascot) {
+    avatar.addEventListener('error', () => stage.classList.add('city-intro-guide-text-only'));
+    avatar.src = new URL('./assets/scout-guide.webp?v=11', import.meta.url).href;
+    art.append(avatar);
+  } else {
+    stage.classList.add('city-intro-guide-text-only');
+  }
 
   const script = document.createElement('div');
   script.className = 'city-intro-guide-script';
@@ -264,13 +269,16 @@ function matchHero(screen) {
 }
 
 /** Play a camera move, then introduce Site Scout before revealing the page. */
-export function startCityIntro() {
+export function startCityIntro({replay = false} = {}) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches || document.hidden || location.hash || location.search || !/\/(?:index\.html)?$/.test(location.pathname)) return;
-  try {
-    if (sessionStorage.getItem(introKey)) return;
-  } catch {
-    return;
+  if (document.hidden || !/\/(?:index\.html)?$/.test(location.pathname)) return;
+  if (!replay) {
+    if (motion.matches || location.hash || location.search) return;
+    try {
+      if (sessionStorage.getItem(introKey)) return;
+    } catch {
+      return;
+    }
   }
 
   const screen = document.createElement('dialog');
@@ -278,6 +286,7 @@ export function startCityIntro() {
   screen.className = 'city-intro-screen';
   screen.autofocus = true;
   screen.setAttribute('aria-label', 'Site Scout introduction');
+  screen.setAttribute('aria-description', 'Press Escape or tap to close.');
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   const context = canvas.getContext('2d', {alpha: false});
@@ -287,19 +296,24 @@ export function startCityIntro() {
   title.className = 'city-intro-brand';
   title.setAttribute('aria-hidden', 'true');
   const icon = document.createElement('img');
-  icon.src = new URL('./assets/survey-pin.webp', import.meta.url).href;
+  icon.src = new URL('./assets/scout-icon.png', import.meta.url).href;
   icon.alt = '';
   title.append(icon, 'Site Scout');
-  const panel = createGuide();
-  screen.append(canvas, title, panel);
+  const panel = createGuide(!motion.matches);
+  const narration = document.createElement('audio');
+  narration.hidden = true;
+  narration.src = new URL('./assets/scout-guide.mp3?v=11', import.meta.url).href;
+  screen.append(canvas, title, panel, narration);
 
   let width;
   let height;
   let frame;
   let timeout;
   let started;
-  let progress = 0;
+  let progress = motion.matches ? 1 : 0;
   let phase = 'flyover';
+  let narrating = false;
+  const openedAt = performance.now();
 
   function setDeadline(callback, delay) {
     clearTimeout(timeout);
@@ -310,15 +324,21 @@ export function startCityIntro() {
     phase = 'guide';
     panel.hidden = false;
     screen.classList.add('city-intro-show-guide');
-    setDeadline(reveal, guideDuration);
+    setRevealDeadline();
+  }
+
+  function setRevealDeadline() {
+    const elapsed = performance.now() - openedAt;
+    setDeadline(reveal, narrating ? Math.max(0, narrationLimit - elapsed) : guideDuration);
   }
 
   function reveal() {
     if (phase !== 'guide') return;
     phase = 'reveal';
-    matchHero(screen);
+    narration.pause();
+    if (!motion.matches) matchHero(screen);
     screen.classList.add('city-intro-reveal');
-    setDeadline(() => finish(true), revealDuration);
+    setDeadline(() => finish(true), motion.matches ? 0 : revealDuration);
   }
 
   function resize() {
@@ -343,6 +363,7 @@ export function startCityIntro() {
   function finish(restoreFocus = false) {
     if (phase === 'closed') return;
     phase = 'closed';
+    narration.pause();
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
     window.removeEventListener('resize', resize);
@@ -353,7 +374,7 @@ export function startCityIntro() {
     if (wasOpen) screen.close();
     screen.remove();
     if (restoreFocus && wasOpen && !document.hidden) {
-      document.getElementById('main')?.focus({preventScroll: true});
+      document.getElementById(replay ? 'replay-intro' : 'main')?.focus({preventScroll: true});
     }
   }
 
@@ -392,12 +413,24 @@ export function startCityIntro() {
     event.preventDefault();
     finish(true);
   });
+  screen.addEventListener('click', () => finish(true));
+  narration.addEventListener('playing', () => {
+    if (phase !== 'flyover' && phase !== 'guide') return;
+    narrating = true;
+    if (phase === 'guide') setRevealDeadline();
+  });
+  narration.addEventListener('ended', reveal);
+  narration.addEventListener('error', () => {
+    if (!narrating) return;
+    narrating = false;
+    if (phase === 'guide') setRevealDeadline();
+  });
   resize();
   if (phase === 'closed') return;
   try {
     document.body.append(screen);
     screen.showModal();
-    sessionStorage.setItem(introKey, '1');
+    if (!replay) sessionStorage.setItem(introKey, '1');
   } catch {
     finish();
     return;
@@ -406,6 +439,12 @@ export function startCityIntro() {
   window.addEventListener('pagehide', onPageHide);
   document.addEventListener('visibilitychange', onVisibility);
   motion.addEventListener('change', onMotion);
-  setDeadline(() => finish(true), 3500);
-  frame = requestAnimationFrame(tick);
+  if (motion.matches) {
+    showGuide();
+  } else {
+    setDeadline(() => finish(true), 3500);
+    frame = requestAnimationFrame(tick);
+  }
+  // A browser can reject audible autoplay before the visitor interacts.
+  narration.play().catch(() => {});
 }
