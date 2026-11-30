@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Scout | Plan a storefront test</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="brief.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#launch-main">Skip to main content</a>
+  <header class="topbar"><a class="wordmark" href="./">Site Scout</a><div class="toplinks"><a id="brief-back" href="./?resume=1#leases-title">Back to storefronts</a><a href="process.html">Build notes</a></div></header>
+  <main class="launch-brief" id="launch-main" tabindex="-1">
+    <section class="intro launch-intro" aria-labelledby="launch-title">
+      <h1 id="launch-title">Plan a storefront test</h1>
+      <p>Measure local demand before you commit to a lease.</p>
+      <p class="launch-context" id="brief-context" role="status">Loading storefront details…</p>
+      <p class="row-meta" id="brief-choose"><a id="brief-choose-link" href="./?resume=1#leases-title">Choose another storefront</a></p>
+    </section>
+    <div class="launch-workspace">
+      <section class="result-panel brief-card" aria-labelledby="measure-title">
+        <h2 id="measure-title">Pick one test</h2>
+        <ul class="launch-steps">
+          <li><strong>Walk-ins</strong><p>Run a pop-up near the storefront during your planned hours. Count people who walk in.</p></li>
+          <li><strong>Paid preorders</strong><p>Offer a product for pickup and count how many customers pay for it.</p></li>
+          <li><strong>Delivery orders</strong><p>Offer delivery in the area and count the paid orders you fulfill.</p></li>
+        </ul>
+        <section class="launch-device" aria-labelledby="results-title">
+          <h3 id="results-title">Record the results</h3>
+          <p>Set a daily target first. Log two days with similar hours and promotion to see what to do next.</p>
+          <p class="row-meta"><a id="brief-log" href="./?resume=1#demand-log" hidden>Set a target and log results</a></p>
+        </section>
+        <section class="launch-device" aria-labelledby="lease-check-title">
+          <h3 id="lease-check-title">Before you sign</h3>
+          <p>Ask the broker for the total monthly cost in writing. Confirm with the zoning office that you can run your business at this address.</p>
+          <p class="row-meta"><a id="brief-zoning" target="_blank" rel="noopener noreferrer" hidden>Contact the zoning office</a></p>
+          <p class="row-meta"><a href="process.html#planning-disclosures">See which opening costs to budget for</a></p>
+        </section>
+      </section>
+      <details class="result-panel brief-card">
+        <summary><strong id="draft-title">Draft a local ad</strong></summary>
+        <p class="row-meta">Use your own ad account to send people to a signup page.</p>
+        <label>Who should see it?
+          <select id="intent" disabled>
+            <option value="search">People searching for this business nearby</option>
+            <option value="awareness">People who live nearby</option>
+          </select>
+        </label>
+        <div class="launch-ad" id="brief-output" aria-live="polite" hidden>
+          <h3 id="ad-angle"></h3>
+          <p id="ad-copy"></p>
+          <p class="launch-cta">Button text <strong id="ad-cta"></strong></p>
+        </div>
+        <div class="launch-copy">
+          <button class="button launch-copy-button" id="copy-ad" type="button" hidden>Copy ad text</button>
+          <p id="copy-status" class="status" role="status"></p>
+        </div>
+        <details class="launch-device" id="device-angle" hidden>
+          <summary>Let your browser pick an angle</summary>
+          <p class="row-meta">Your notes help your browser choose between the search and neighborhood ads.</p>
+          <label>Optional notes<textarea id="notes" rows="2" maxlength="240" placeholder="Morning pickup for commuters"></textarea></label>
+          <button class="button secondary" id="model-draft" type="button" disabled>Choose an angle</button>
+          <p id="brief-status" class="status" role="status"></p>
+        </details>
+        <div class="launch-device">
+          <h3>Compare two ads</h3>
+          <p>Change one line and use the same audience, dates, and budget. Give each ad a separate tracking link. Divide each ad’s spend by its signups to compare.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

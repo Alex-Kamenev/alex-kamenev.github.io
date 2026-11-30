@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Scout | Build notes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="process.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><a class="wordmark" href="./">Site Scout</a><div class="toplinks"><a id="process-back" href="./?resume=1#leases-title">Back to storefronts</a></div></header>
+  <main>
+    <section class="intro"><h1>How Site Scout was built</h1><p>Use the ranking to decide which storefronts to visit first.</p></section>
+    <section class="result-panel brief-card">
+      <h2>A coffee shop with a $3,500 rent budget</h2>
+      <p>Stonewall Parkway ranks first on nearby businesses and rent. Adding Google search interest by city moves Belmont on Broad to first. Belmont stays first when estimated travel access is included.</p>
+      <p class="row-meta">The example uses a half-mile search radius and a monthly base rent limit. A rank of 1 is first. Select a storefront name to see it on the map.</p>
+      <p id="release-report" role="status">Calculating the ranks…</p>
+      <div class="rank-proof" id="rank-proof"></div>
+      <p><a href="./#map">Open the example on the map</a></p>
+    </section>
+    <section class="result-panel brief-card">
+      <h2>What changes the ranking</h2>
+      <ol class="launch-steps">
+        <li><strong>Map and rent.</strong> Overture Maps shows nearby competitors and other businesses. Site Scout compares those counts and how much of your base rent budget each listing uses.</li>
+        <li><strong>Google search interest by city.</strong> Google Trends compares the same search term across cities on a relative scale from 0 to 100. Storefronts in the same city share one reading.</li>
+        <li><strong>Travel access.</strong> Overture roads and Census population data help estimate how many residents can walk or drive to the address. GRTC schedules show nearby bus routes.</li>
+      </ol>
+      <p>Use the storefront details to check zoning, road traffic, neighborhood demographics, and local taxes. The history section shows reported Richmond openings and closures alongside national survival rates. <a href="./#history">See business history</a></p>
+      <p>Storefronts show local age and income, annual population changes, nearby colleges, and a U.S. dining spending benchmark. Use those alongside the local tax rates and your test results when comparing locations. Your order counts and costs drive the sales estimate.</p>
+      <details class="sales-disclosure">
+        <summary>Sources and scoring</summary>
+        <ul class="sales-notes">
+          <li><a href="./#methods">Scoring method and map coverage</a></li>
+          <li><a href="data/market.json">Listing data and source links</a></li>
+          <li><a href="data/trends.json">Google Trends by city</a> and <a href="data/comparison.json">metro-wide business idea trends</a></li>
+          <li><a href="data/access.json">Travel estimates and sources</a></li>
+          <li><a href="data/zoning.json">Zoning records</a> and <a href="data/traffic.json">VDOT traffic counts</a></li>
+          <li><a href="data/demographics.json">Census tract profiles</a> and <a href="data/taxes.json">local taxes</a></li>
+        </ul>
+      </details>
+    </section>
+    <section class="result-panel brief-card">
+      <h2>Where the comparison numbers come from</h2>
+      <p><strong>Base rent</strong> uses the asking rate and square footage from each listing. Open the rent source beneath a storefront to see the math and any limits on the estimate.</p>
+      <p><strong>Orders, prices, and costs</strong> start with editable examples. The 25% delivery fee uses DoorDash Plus pricing. Save walk-ins and paid orders in the separate demand log as you test a location. <a href="https://merchants.doordash.com/en-us/pricing">DoorDash merchant pricing</a></p>
+      <p><a href="./#sales-mix">Open the rent and sales comparison</a> or <a href="./?resume=1&amp;storefront=belmont#demand-log">try the Belmont test log</a>.</p>
+    </section>
+    <section class="result-panel brief-card" id="planning-disclosures" aria-labelledby="planning-title">
+      <h2 id="planning-title">Planning limits and credits</h2>
+      <p>Use the estimates to compare spaces and plan a test. Before signing, get the full lease quote in writing and confirm your proposed use with the permitting office. Lenders set their own terms and decide whether to approve funding.</p>
+      <h3>Budget for opening and the first months</h3>
+      <ul class="sales-notes">
+        <li><strong>Each month.</strong> Start with rent and lease charges. Add payroll and benefits, utilities, insurance, marketing, software, and loan payments where applicable. Count each cost once.</li>
+        <li><strong>Before opening.</strong> Add deposits, build-out, equipment, permits, and starting inventory. Keep a cash reserve for slow months.</li>
+      </ul>
+      <p>The sales comparison shows what remains after order costs, fees, and the lease costs you select. Use your full cost budget to estimate how many sales you need. <a href="https://www.sba.gov/counseling/plan-your-business/">SBA startup cost guide</a></p>
+      <details class="sales-disclosure">
+        <summary>How your entries are saved</summary>
+        <p>Test counts and targets are saved in this browser. Lease estimates stay in this tab. Use the return link from a launch brief to resume your sales comparison. Clearing site storage removes saved entries.</p>
+      </details>
+      <details class="sales-disclosure">
+        <summary>Data and media credits</summary>
+        <p>Site Scout is a Richmond-area prototype. Map data comes from Overture Maps Foundation and OpenStreetMap contributors. The road and water extract is available with its source license. <a href="https://docs.overturemaps.org/attribution/">Overture attribution and licensing</a> · <a href="data/basemap.json">Map extract</a></p>
+        <p>Google Trends, Census, VDOT, and listing providers are credited beside their figures. The collie was generated in <a href="https://studio.tripo3d.ai/">Tripo Studio</a> and animated in Blender. The narration uses <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>.</p>
+      </details>
+    </section>
+    <section class="result-panel brief-card">
+      <h2>Build and product notes</h2>
+      <details class="sales-disclosure">
+        <summary>How the app works and what I test</summary>
+        <p>Site Scout loads separate files for <a href="data/places.json">mapped businesses</a>, <a href="data/basemap.json">roads and water</a>, and <a href="data/market.json">lease listings</a>. It checks that businesses have a name, category, and coordinates inside the study area. Each listing needs a usable address, map coordinates, and a link to its source.</p>
+        <p>If a file is missing or invalid, the app uses the data it can load. For example, missing traffic counts leave the map and rent comparison available. If the listing file fails, the app uses the dated backup included in the release.</p>
+        <p>Release checks cover data sources, rankings, rent and sales calculations, saved choices, and missing files. A smoke test checks the deployed pages and data. The demand log stays in the browser.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
