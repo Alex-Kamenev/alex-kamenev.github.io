@@ -35,3 +35,7 @@
 @media(max-width:1100px){.hero--developer h1{font-size:7.8vw}.hero--frontage h1{font-size:8.7vw}.case-boundary{grid-template-columns:160px 1fr;gap:30px}}
 @media(max-width:800px){.hero--developer h1{font-size:8.3vw}.hero--frontage h1{font-size:8.5vw}.hero--developer .hero-deck{margin-top:25px}.case-boundary{grid-template-columns:135px 1fr;gap:25px}.case-boundary>.eyebrow{font-size:7px}.case-boundary p{font-size:11px}}
 @media(max-width:620px){.hero--developer h1{font-size:18.8vw;line-height:.93}.hero--developer h1 .script{font-size:1.07em;margin-left:12px;margin-top:5px}.hero--frontage h1{font-size:18.6vw}.hero--frontage h1 .script{font-size:.72em;margin-left:9px;margin-top:15px}.hero--developer .hero-layout{margin-top:35px}.case-boundary{display:block;padding-block:26px 29px}.case-boundary>.eyebrow{font-size:7px}.case-boundary p{font-size:12px;margin-top:13px}}
+/* Small labels never drop below 10px on tablets and phones. */
+@media(max-width:800px){.identity,.case-kind,.hero>.eyebrow,.eyebrow,.figure-heading,.hero-figure figcaption,.hero-figure figcaption span:first-child,.project-facts dt,.section-marker>.mono,.step-kicker,.method-footnote .mono,.model-table thead th,.column-index,.scope-note>.mono,.record-top>.mono,.status-pill,.footer>.mono,.footer-note,.execution-note>.mono,.execution-note>div>.mono,.execution-note pre,.case-boundary>.eyebrow{font-size:10px}}
+@media(max-width:620px){.step-number{font-size:10px}}
+@media(max-width:360px){.back-link{font-size:10px}}
