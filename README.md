@@ -11,7 +11,7 @@ This repository is both the source and the published site. GitHub Pages serves t
 - `index.html`, `styles.css`, `script.js`: the portfolio page.
 - `work/`: the case studies (ATLAS, Local developer platform, Frontage) and their shared `case-studies.css`.
 - `assets/`, `images/`: pictures and the portrait.
-- `site-scout/`: a published copy of [Site Scout](https://github.com/Alex-Kamenev/site-scout). Change it there, not here.
+- https://alex-kamenev.github.io/site-scout/ is not in this repository. It is published from [its own](https://github.com/Alex-Kamenev/site-scout), so never add a `site-scout/` folder here.
 - `tools/version-assets.mjs`: stamps the stylesheet and script links with a content hash, so browsers never mix a new page with an old cached file.
 
 ## Change something

@@ -7,13 +7,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-// Site Scout is a copy of its own repository and versions its own files.
-const skipped = new Set(['site-scout', 'node_modules']);
 
 async function htmlPages(directory) {
   const pages = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || skipped.has(entry.name)) continue;
+    if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
     const target = path.join(directory, entry.name);
     if (entry.isDirectory()) pages.push(...await htmlPages(target));
     else if (entry.name.endsWith('.html')) pages.push(target);
